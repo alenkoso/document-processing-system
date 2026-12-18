@@ -1,6 +1,5 @@
 import { DocumentProcessor } from '../documentProcessor';
 import fs from 'fs/promises';
-import path from 'path';
 
 // Add interface import
 import { DocumentChunk } from '../documentProcessor';  // You'll need to export this interface
@@ -32,7 +31,7 @@ ${paragraph}
       (fs.readFile as jest.Mock).mockResolvedValue(mockContent);
       await processor.loadDocument('test.txt');
 
-      const chunks = (processor as any).chunks;
+      const chunks = processor['chunks'];
       expect(chunks.length).toBeGreaterThan(1);
       expect(chunks[0].metadata?.paragraphCount).toBeGreaterThan(0);
     });
@@ -47,7 +46,7 @@ New paragraph with substantial content. Another sentence here. And one final sen
       (fs.readFile as jest.Mock).mockResolvedValue(mockContent);
       await processor.loadDocument('test.txt');
 
-      const chunks = (processor as any).chunks;
+      const chunks = processor['chunks'];
       chunks.forEach((chunk: DocumentChunk) => {
         expect(chunk.content).toMatch(/[.!?]\s*$/);
       });
@@ -63,7 +62,7 @@ New paragraph with substantial content. Another sentence here. And one final sen
       (fs.readFile as jest.Mock).mockResolvedValue(mockContent);
       await processor.loadDocument('test.txt');
 
-      const chunks = (processor as any).chunks;
+      const chunks = processor['chunks'];
       chunks.forEach((chunk: DocumentChunk) => {
         expect(chunk.metadata).toBeDefined();
         if (chunk.metadata) {

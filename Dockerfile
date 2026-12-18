@@ -1,8 +1,8 @@
 # Build stage
-FROM node:20-alpine as builder
+FROM node:26-alpine as builder
 RUN apk update && apk upgrade
 WORKDIR /app
-RUN npm install -g pnpm@8.15.1
+RUN npm install -g pnpm@10.34.10
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --node-linker=hoisted
 
@@ -16,7 +16,7 @@ COPY src/public ./src/public
 RUN pnpm run build
 RUN cp -r src/public dist/
 
-FROM node:20-alpine
+FROM node:26-alpine
 
 RUN apk update && apk upgrade && \
     addgroup -S appgroup && adduser -S appuser -G appgroup
@@ -27,7 +27,7 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/package.json ./
 COPY --from=builder /app/pnpm-lock.yaml ./
 
-RUN npm install -g pnpm@8.15.1 && \
+RUN npm install -g pnpm@10.34.10 && \
     pnpm install --frozen-lockfile --prod --node-linker=hoisted && \
     mkdir -p documents && \
     chown -R appuser:appgroup /app
