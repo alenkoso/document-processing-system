@@ -48,7 +48,7 @@ export class DocumentProcessor {
   private preprocessText(text: string): string {
     return text
       .toLowerCase()
-      .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, ' ')  // Remove punctuation
+      .replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, ' ')  // Remove punctuation
       .replace(/\s+/g, ' ')                           // Normalize whitespace
       .trim()
       .split(' ')

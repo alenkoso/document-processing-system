@@ -78,9 +78,9 @@ app.post("/api/chat", async (req, res) => {
 		`;
 
 		const result = await generateText({
-			model: openai("gpt-4o-mini"),
+			model: openai.chat("gpt-4o-mini"),
 			prompt: contextualPrompt,
-			maxTokens: 500,
+			maxOutputTokens: 500,
 		});
 
 		res.json({
